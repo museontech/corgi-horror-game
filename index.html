@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corgi Horror — 3D Demo</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="vignette"></div>
+  <div id="danger-overlay"></div>
+
+  <!-- Hidden directory picker for manual local asset loading -->
+  <input id="folder-input" type="file" webkitdirectory multiple hidden />
+
+  <!-- Top HUD -->
+  <header id="hud">
+    <div class="hud-left">
+      <div id="phase-pill" class="pill bright">Ready</div>
+      <div class="stat-box">
+        <span class="label">Survival Time</span>
+        <span id="timer-text">0.0s</span>
+      </div>
+      <div class="stat-box stamina-box">
+        <span class="label">Sprint Stamina (Shift)</span>
+        <div class="stamina-track">
+          <div id="stamina-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <span id="asset-status" class="asset-badge">Loading 3D assets...</span>
+      <button id="btn-pick-folder-hud" class="hud-btn" type="button">Load Assets</button>
+      <button id="btn-mute" class="hud-btn" type="button">🔊 Audio (M)</button>
+      <button id="btn-calibrate" class="hud-btn" type="button">⚙ Calibrate (F2)</button>
+    </div>
+  </header>
+
+  <div id="warning-banner" class="hidden"></div>
+
+  <!-- Title Overlay -->
+  <section id="title-overlay" class="overlay">
+    <div class="card">
+      <div class="eyebrow">3D HORROR GAME DEMO</div>
+      <h1>CORGI HORROR</h1>
+      <p class="desc">
+        Memorize the room before the lights go out.<br />
+        When the blackout hits, use your flashlight to dodge furniture — and don't let the Corgi catch you!
+      </p>
+      <div class="controls-grid">
+        <div><kbd>W A S D</kbd> / Arrow Keys: Move Plush Bear</div>
+        <div><kbd>Shift</kbd>: Sprint to outrun the Corgi</div>
+        <div><kbd>M</kbd>: Audio &nbsp;|&nbsp; <kbd>H</kbd>: Hide HUD &nbsp;|&nbsp; <kbd>R</kbd>: Restart &nbsp;|&nbsp; <kbd>F2</kbd>: Calibrate</div>
+      </div>
+      <div class="card-actions">
+        <button id="btn-start" class="btn-primary" type="button" disabled>Loading Assets...</button>
+        <button id="btn-pick-folder-title" class="btn-secondary" type="button">Load Local Assets</button>
+      </div>
+      <p class="hint-note">Built-in 3D Plush Bear &amp; Corgi models included · Press H anytime to hide the HUD for clean recording.</p>
+    </div>
+  </section>
+
+  <!-- Game Over Overlay -->
+  <section id="gameover-overlay" class="overlay hidden">
+    <div class="card danger-card">
+      <div class="eyebrow danger-text">YOU WERE CAUGHT</div>
+      <h2>The Corgi Got You!</h2>
+      <p id="stats-summary" class="desc">You survived 0.0s in the dark</p>
+      <div class="card-actions">
+        <button id="btn-retry" class="btn-primary danger-btn" type="button">Play Again (R)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calibration & Skeleton Inspector Drawer (F2) -->
+  <aside id="calibration-drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <strong>Model &amp; Rig Calibration (F2)</strong>
+      <button id="calib-close" class="icon-close" type="button">✕</button>
+    </div>
+    <div class="meta-block">
+      <div class="meta-title">Plush Bear</div>
+      <div id="bear-meta" class="meta-detail">-</div>
+      <label class="slider-row">
+        <span>Scale <em id="bear-scale-val">1.00x</em></span>
+        <input id="bear-scale" type="range" min="0.4" max="2.2" step="0.05" value="1" />
+      </label>
+      <label class="slider-row">
+        <span>Facing <em id="bear-yaw-val">0°</em></span>
+        <input id="bear-yaw" type="range" min="-180" max="180" step="5" value="0" />
+      </label>
+    </div>
+
+    <div class="meta-block">
+      <div class="meta-title">Corgi</div>
+      <div id="corgi-meta" class="meta-detail">-</div>
+      <label class="slider-row">
+        <span>Scale <em id="corgi-scale-val">1.00x</em></span>
+        <input id="corgi-scale" type="range" min="0.4" max="2.2" step="0.05" value="1" />
+      </label>
+      <label class="slider-row">
+        <span>Facing <em id="corgi-yaw-val">15°</em></span>
+        <input id="corgi-yaw" type="range" min="-180" max="180" step="5" value="15" />
+      </label>
+    </div>
+
+    <div class="drawer-foot">
+      <button id="calib-reset" class="hud-btn" type="button">Reset Calibration</button>
+    </div>
+  </aside>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

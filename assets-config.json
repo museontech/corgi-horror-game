@@ -1,0 +1,14 @@
+{
+  "autoDiscover": false,
+  "corgiFbx": "./models/Meshy_AI_low_poly_corgi_rigged_20261124_animated_Walking.fbx",
+  "bearGlb": "./models/Meshy_AI_Rigged_Teddy_Bear_20261124_animated_mixamo_All_animation.glb",
+  "textures": [
+    "./models/Meshy_AI_low_poly_corgi_rigged_20261124_animated_Walking.png"
+  ],
+  "bearScale": 1,
+  "bearYawDeg": 0,
+  "corgiScale": 1,
+  "corgiYawDeg": 15,
+  "corgiMouthBone": "jaw",
+  "showHorrorEyesOnExternal": true
+}
